@@ -9,7 +9,7 @@ My learning diary for the RISE Austria RIT Program, hosted as a static website w
 - `style.css`: styling for all pages
 
 ## Live site
-https://nasanakotapravallika6-oss.github.io/dairy.github.io/
+https://nasanakotapravallika6-oss.github.io/diary/
 
 ## Adding a new entry
 1. Copy `entry-1.html` and rename it (e.g. `entry-2.html`).
