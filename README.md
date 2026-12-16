@@ -6,6 +6,7 @@ My learning diary for the RISE Austria RIT Program, hosted as a static website w
 - `index.html`: home page with a menu linking to all diary entries
 - `about.html`: short introduction about me
 - `entry-1.html`: diary entry for the Git and GitHub Pages teaching block
+-  entry-2.html`: File Management with a Java HTTP Server
 - `style.css`: styling for all pages
 
 ## Live site
