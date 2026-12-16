@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entry 2 | Learning Diary</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav>
+      <span class="brand">Diary Entry - Module IV</span>
+      <ul class="menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="entry-1.html">Entry 1</a></li>
+        <li><a href="entry-2.html" class="active">Entry 2</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Entry 2: File Management with a Java HTTP Server</h1>
+    <p class="date">December 2026</p>
+
+    <section class="card">
+      <h2>What I learned</h2>
+      <p>I learned how Java's built-in <code>HttpServer</code> and <code>HttpExchange</code> work together: the server calls my handler for every request, and I read the method, the path and the request body from the exchange, then send the status code and response myself. I wrote my own <code>PravallikaFileHandler</code> and registered it in <code>Main.java</code> under <code>/pravallika-files/</code> so it can read, create and delete <code>.txt</code> and <code>.md</code> files.</p>
+    </section>
+
+    <section class="card">
+      <h2>What I liked</h2>
+      <p>I liked testing the server with <code>curl</code>. Sending a POST, reading the file back with GET and then deleting it showed me immediately whether each part of my handler worked. I also liked the automated test in <code>EndpointTest.java</code>, because its PASS and FAIL output told me exactly which behaviour was wrong, and the GitLab pipeline ran the same test on every commit.</p>
+    </section>
+
+    <section class="card">
+      <h2>What I did not like</h2>
+      <p>The automated test cases run in a fixed order and share the same files. If a run fails halfway, for example after creating <code>test.txt</code> but before deleting it, the next run fails with 409 Conflict until the file is removed by hand. I also found compiling and running with <code>javac</code> and <code>java -cp out</code> in the terminal tedious, because forgetting to recompile meant I was testing old code.</p>
+    </section>
+
+    <section class="card">
+      <h2>Problems I had</h2>
+      <p>The test starts its own server on port 8080, so it failed while my own server was still running; I fixed it by stopping the server with Ctrl+C first. My first version of POST also wrote to a file that already existed, so I added a check that returns 409 Conflict instead of overwriting. Reading the request body from the <code>InputStream</code> with the right encoding and rejecting invalid names such as <code>../secret.txt</code> or other file extensions took several attempts before every case returned the correct status code.</p>
+    </section>
+
+    <section class="card">
+      <h2>What I would improve</h2>
+      <p>I would make the tests independent so each test creates and removes its own file, and add test cases for errors such as an invalid filename, a path with <code>../</code> and an unsupported method, because the template only covers the normal cases. I would also provide a small build script so compiling and running takes one command.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Pravallika Nasanakota</p>
+  </footer>
+</body>
+</html>
